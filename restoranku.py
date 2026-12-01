@@ -88,7 +88,7 @@ uang_kembali = modul_restoran.hitung_kembalian(
 print("\n============== PEMBAYARAN ==============")
 print("Uang Bayar     : Rp", uang_bayar)
 print("Uang Kembali   : Rp", uang_kembali)
-garis.garis_pendek()
+garis.garis_satu()
 print("Terima kasih sudah berkunjung!")
 print("          SELAMAT MENIKMATI")
 garis.garis()
