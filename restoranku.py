@@ -1,5 +1,9 @@
+import os
 import modul_restoran
 import garis
+
+def clear():
+    os.system("cls")
 
 print("======================================")
 print("             RESTORANKU")
@@ -8,9 +12,13 @@ print("======================================")
 # Memasukkan identitas pelanggan
 pelanggan = input("Masukkan nama pelanggan : ")
 no_meja = input("Masukkan nomor meja      : ")
+clear()
 
 # Menampilkan daftar menu
 modul_restoran.daftar_menu()
+
+input("\nTekan ENTER untuk mulai memesan...")
+clear()
 
 # Menyiapkan list pesanan
 nama_menu = []
@@ -43,7 +51,11 @@ for i in range(banyak_jenis):
     jumlah_pesan.append(jumlah)
     total_harga.append(total)
 
+    input("\nPesanan berhasil ditambahkan. Tekan ENTER...")
+    clear()
+
 # Menghitung jumlah pesanan
+clear()
 subtotal = sum(total_harga)
 total_porsi = sum(jumlah_pesan)
 
@@ -61,6 +73,9 @@ diskon, pajak, total_bayar = modul_restoran.hitung_pembayaran(
 modul_restoran.cetak_pembayaran(
     subtotal, total_porsi, diskon, pajak, total_bayar
 )
+
+input("\nTekan ENTER untuk melakukan pembayaran...")
+clear()
 
 # Memasukkan uang pembayaran
 uang_bayar = int(input("Masukkan uang pembayaran: Rp "))
