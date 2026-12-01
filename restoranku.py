@@ -84,6 +84,19 @@ uang_kembali = modul_restoran.hitung_kembalian(
     uang_bayar, total_bayar
 )
 
+# Menyimpan struk
+nama_file = modul_restoran.simpan_struk(
+    pelanggan, no_meja, nama_menu, harga_menu,
+    jumlah_pesan, total_harga, subtotal, total_porsi,
+    diskon, pajak, total_bayar, uang_bayar, uang_kembali
+)
+
+print("\nStruk berhasil disimpan!")
+print("Nama file:", nama_file)
+
+# Membuka file struk
+os.startfile(nama_file)
+
 # Menampilkan bagian akhir struk
 print("\n============== PEMBAYARAN ==============")
 print("Uang Bayar     : Rp", uang_bayar)

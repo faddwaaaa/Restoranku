@@ -1,4 +1,5 @@
 import garis
+from datetime import datetime
 
 # Fungsi untuk menampilkan daftar menu
 def daftar_menu():
@@ -86,3 +87,45 @@ def hitung_kembalian(uang_bayar, total_bayar):
         print("Uang pembayaran kurang!")
 
     return uang_kembali
+
+# Fungsi untuk menyimpan struk ke file
+def simpan_struk(pelanggan, no_meja, nama_menu, harga_menu,
+                 jumlah_pesan, total_harga, subtotal, total_porsi,
+                 diskon, pajak, total_bayar, uang_bayar, uang_kembali):
+
+    waktu = datetime.now()
+
+    nama_file = "Struk_" + waktu.strftime("%Y%m%d_%H%M%S") + ".txt"
+
+    with open(nama_file, "w") as file:
+        file.write("========================================\n")
+        file.write("              RESTORANKU\n")
+        file.write("========================================\n")
+        file.write("Tanggal : " + waktu.strftime("%d-%m-%Y") + "\n")
+        file.write("Waktu   : " + waktu.strftime("%H:%M:%S") + "\n")
+        file.write("----------------------------------------\n")
+        file.write("Nama Pelanggan : " + pelanggan + "\n")
+        file.write("Nomor Meja     : " + no_meja + "\n")
+        file.write("----------------------------------------\n")
+
+        for i in range(len(nama_menu)):
+            file.write("Menu   : " + nama_menu[i] + "\n")
+            file.write("Harga  : Rp " + str(harga_menu[i]) + "\n")
+            file.write("Jumlah : " + str(jumlah_pesan[i]) + "\n")
+            file.write("Total  : Rp " + str(total_harga[i]) + "\n")
+            file.write("----------------------------------------\n")
+
+        file.write("Subtotal       : Rp " + str(subtotal) + "\n")
+        file.write("Total Porsi    : " + str(total_porsi) + "\n")
+        file.write("Diskon         : Rp " + str(diskon) + "\n")
+        file.write("Pajak          : Rp " + str(pajak) + "\n")
+        file.write("Total Bayar    : Rp " + str(total_bayar) + "\n")
+        file.write("----------------------------------------\n")
+        file.write("Uang Bayar     : Rp " + str(uang_bayar) + "\n")
+        file.write("Uang Kembali   : Rp " + str(uang_kembali) + "\n")
+        file.write("========================================\n")
+        file.write("       TERIMA KASIH SUDAH BERKUNJUNG\n")
+        file.write("           SELAMAT MENIKMATI\n")
+        file.write("========================================\n")
+
+    return nama_file
